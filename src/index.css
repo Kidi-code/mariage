@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Wedding Design System - Elegant and Romantic */
+
+@layer base {
+  :root {
+    /* Wedding Color Palette */
+    --background: 35 25% 98%;
+    --foreground: 25 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Elegant Wedding Colors */
+    --primary: 25 25% 15%;
+    --primary-foreground: 35 25% 98%;
+
+    --secondary: 35 15% 95%;
+    --secondary-foreground: 25 25% 15%;
+
+    --muted: 35 15% 95%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 200 25% 90%;
+    --accent-foreground: 25 25% 15%;
+
+    --romantic: 340 30% 85%;
+    --romantic-foreground: 25 25% 15%;
+
+    --elegant: 45 35% 92%;
+    --elegant-foreground: 25 25% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 15% 90%;
+    --input: 35 15% 90%;
+    --ring: 25 25% 15%;
+
+    --radius: 0.75rem;
+
+    /* Wedding Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(340 30% 95%), hsl(35 25% 98%));
+    --gradient-elegant: linear-gradient(180deg, hsl(35 25% 98%), hsl(35 15% 95%));
+    --gradient-soft: linear-gradient(45deg, hsl(200 25% 95%), hsl(35 25% 98%));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(25 25% 15% / 0.1);
+    --shadow-soft: 0 4px 20px -2px hsl(25 25% 15% / 0.08);
+    --shadow-card: 0 2px 15px -3px hsl(25 25% 15% / 0.1);
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Wedding Card Styles */
+  .wedding-card {
+    @apply bg-card rounded-xl shadow-[var(--shadow-card)] border border-border/50;
+  }
+
+  .wedding-hero-card {
+    @apply bg-card/95 backdrop-blur-sm rounded-2xl shadow-[var(--shadow-elegant)] border border-border/30;
+  }
+
+  /* Elegant Button Variants */
+  .btn-wedding-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg px-6 py-3 font-medium transition-all duration-300 shadow-[var(--shadow-soft)];
+  }
+
+  .btn-wedding-outline {
+    @apply border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-lg px-6 py-3 font-medium transition-all duration-300;
+  }
+
+  /* Romantic Gradients */
+  .bg-romantic-gradient {
+    background: var(--gradient-romantic);
+  }
+
+  .bg-elegant-gradient {
+    background: var(--gradient-elegant);
+  }
+
+  .bg-soft-gradient {
+    background: var(--gradient-soft);
+  }
+
+  /* Typography Styles */
+  .wedding-heading {
+    @apply font-heading font-semibold text-foreground;
+  }
+
+  .wedding-script {
+    @apply font-heading italic text-foreground/80;
+  }
+
+  .wedding-body {
+    @apply font-body text-muted-foreground leading-relaxed;
+  }
+
+  /* Decorative Elements */
+  .wedding-divider {
+    @apply w-16 h-0.5 bg-primary/30 mx-auto my-6;
+  }
+
+  /* Image Overlays */
+  .image-overlay {
+    @apply absolute inset-0 bg-black/20 rounded-lg;
+  }
+
+  .image-overlay-soft {
+    @apply absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-lg;
+  }
+}
